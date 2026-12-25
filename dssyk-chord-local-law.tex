@@ -1,0 +1,743 @@
+\pdfgentounicode=1
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A local limit law for chord length in double-scaled SYK},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+
+\pagestyle{plain}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\title{A local limit law for chord length in double-scaled SYK}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{33D45, 41A60, 60F05, 81Q35, 81T32}
+\keywords{double-scaled SYK, chord number, wormhole length, continuous $q$-Hermite polynomials, local limit theorem, Airy function, spread complexity}
+
+\begin{abstract}
+In the double-scaled Sachdev--Ye--Kitaev (SYK) model at infinite temperature the chord number of the evolved vacuum plays the role of a wormhole length,
+and to leading order its mean is $2\log\cosh t$. We determine the law of this number value by value. Let $q$ be the chord
+parameter, $h=1-q$ and $s=t\sqrt h$. The centred and scaled chord number converges site by site, with a full asymptotic expansion,
+to an explicit density given by an exponentially weighted square of the Airy function, uniformly for bounded $s$. The limit is
+Gaussian at $s=0$ and has zeros for $s>0$. Next to a zero the probability is at most of order $h^{3/2}$, instead of $h^{1/2}$. We also
+write the velocity of the chord number in closed form, and we extend the first quantum correction to the mean and the variance,
+known for bounded $t$, to all times of order $h^{-1/2}$.
+\end{abstract}
+
+\date{24 December 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The SYK model in its double-scaled limit is solved by chord diagrams \cite{Ber19}, and cutting the diagrams open
+gives a Hilbert space spanned by states $e_n$ with $n$ open chords, on which the Hamiltonian acts as a tridiagonal matrix
+\cite{Lin22}. The number $n$ is identified with the length of a two-sided wormhole in the dual gravity theory
+\cite{Lin22,RSSS,HPS}. The mean of $n$ in the state $e^{-\ii TH}e_0$ is the spread complexity of $e_0$ in the sense of
+\cite{BCMW22}. This is a concrete instance of the relation between complexity and the growth of wormholes proposed by Susskind
+\cite{Sus14}. The mean is well understood at leading order. The question studied here is what the whole distribution of $n$ looks
+like, value by value.
+
+Let $h=1-q$ be small. On $\ell^2(\{0,1,2,\ldots\})$ we take $He_n=\sqrt{1-q^n}\,e_{n-1}+\sqrt{1-q^{n+1}}\,e_{n+1}$, evolve the
+vacuum $e_0$ by $e^{-\ii tH/h}$ and let $p_n$ be the probability of chord number $n$. The mean of $hn$ is close to $2\log\cosh t$.
+Its fluctuations are of size $\sqrt h\,\tanh t$. Theorem~\ref{thm:local} states that for
+\[
+ x_n=\frac{hn-2\log\cosh t}{\sqrt h\,\tanh t},\qquad \delta=\frac{\sqrt h}{\tanh t},\qquad s=t\sqrt h,
+\]
+one has $p_n/\delta=\rho_s(x_n)+O(\delta)$ uniformly in $n$ and in $t$ with $s$ bounded, where $\rho_0$ is the standard normal
+density and for $s>0$
+\[
+ \rho_s(x)=\frac{2\sqrt{2\pi}}{s^{2/3}}\,e^{4/(3s^2)+2x/s}\Ai\Big(\frac{x}{s^{1/3}}+\frac1{s^{4/3}}\Big)^{2}.
+\]
+Thus the length is Gaussian for $h^{1/2}\ll t\ll h^{-1/2}$. At times of order $h^{-1/2}$ it is not: the density becomes strongly skewed and
+vanishes at the points $x=s^{1/3}a-1/s$, where $a$ runs over the zeros of $\Ai$. These points are dark fringes in the length of the
+wormhole. At a lattice site within $O(\delta)$ of such a point the probability is $O(\delta^3)$, and Theorem~\ref{thm:local}
+gives its value as a function of the position of the lattice relative to the zero. Figure~\ref{fig:plane} shows the fringes in a
+computation of the chain itself.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\textwidth]{figures/fig_plane.pdf}
+\caption{The density $p_n/\delta$ of the chord number for $h=1/144$, computed on the chain and drawn in the plane of $s=t\sqrt h$
+and the centred coordinate $x$ (fourth root of the density, so that the small values are visible). The dashed curves are the first
+six zeros $x=s^{1/3}a_k-1/s$ of the limit $\rho_s$.}\label{fig:plane}
+\end{figure}
+
+The limit $\rho_s$ is a known function in another subject. It is the intensity of an Airy beam with exponential truncation
+\cite{BB79,SC07}, and it is the distribution of one quadrature of the cubic phase state of \cite{GKP01}. Theorem~\ref{thm:local}
+therefore says that the length of the wormhole at times of order $h^{-1/2}$ is distributed as such a quadrature.
+
+\subsection*{What was known}
+The chord algebra and the Liouville equation satisfied by the length operator are due to Lin and Stanford \cite{LS}. The
+classical curve $2\log\cosh t$, in units fixed by the coupling, was obtained for the spread complexity in \cite{RSSS,HPS}. One-loop
+corrections were computed from chord diagrams and from the gravity side \cite{GNV,OkS,Bos24}. Alfinito and Beccaria \cite{AB}
+expand the operator equation of motion of the length to higher order, give the mean to five loops and derive the large-time
+behaviour of the variance and the third cumulant. Chakraborty \cite{Ch} predicts the moments of the Krylov position at late times
+from the velocities in the spectrum. In \cite{Shm26} the one-loop mean and the variance $\tanh^2t/h+O(1)$ are proved for bounded
+$t$ and small $h$, with two-sided bounds on the mean for all times and all $q$, an exact formula for the mean of $q^{-n}$ and,
+at fixed $q$, the limit law of $n/t$ as $t\to\infty$. These results concern expectation values, finitely many moments,
+concentration, or the limit $t\to\infty$ at fixed $h$. None of them gives the probability of a single chord number when $h\to0$
+and $t\to\infty$ together, and a weak limit would not see the values of order $h^{3/2}$ next to the zeros.
+
+\subsection*{What is proved here}
+Besides the local law and its expansion to every order (Theorem~\ref{thm:local}) we show that the velocity $V(t)$ of the chord
+number solves in closed form at every $q\in[0,1)$ and every time (Theorem~\ref{thm:velocity}):
+$q^{D(t)}=\psi(t)^{-1}q^{D}\psi(t)^{-*}$, where $D$ is the chord number operator and $\psi(t)$ is an explicit operator, the quantum analogue of $\cosh t$. It comes from the
+two equations of motion of \cite[Lemma~2.1]{Shm26}. Corollary~\ref{cor:moments} carries the mean and the variance of
+\cite[Theorem~5.1]{Shm26} from bounded $t$ to times of order $h^{-1/2}$, with errors $O(h)$ and $O(1)$, and gives the leading
+third cumulant at large $t$. Section~\ref{sec:velocity} proves Theorem~\ref{thm:velocity}, Section~\ref{sec:expansion} expands the velocity in
+$\sqrt h$ uniformly in time, Section~\ref{sec:sites} passes from operators to single sites, Section~\ref{sec:zeros} identifies the
+limit and its zeros, and Section~\ref{sec:numerics} compares the statements with computations.
+
+\section{The chain and the results}\label{sec:results}
+
+Fix $q\in[0,1)$ and put \leavevmode\phantomsection\label{def:heps}$h=1-q$, $\e=\sqrt h$. Let $e_0,e_1,\ldots$ be the standard basis of
+$\ell^2(\{0,1,2,\ldots\})$, let $De_n=ne_n$, $\Omega=e_0$, and define
+\begin{equation}\label{eq:chain}
+ Ae_n=\sqrt{1-q^n}\,e_{n-1},\quad A\Omega=0,\quad H=A+A^*,\quad U(t)=e^{-\ii tH/h}.
+\end{equation}
+Since $\|A\|\le1$, we have $\|H\|\le2$. The matrix $H$ is the Jacobi matrix of the continuous $q$-Hermite polynomials
+\cite[\S3.26]{KLS}, and $e_0,e_1,\ldots$ is the Krylov basis generated by $H$ from $\Omega$. For an operator $B$ we write
+$B(t)=U(t)^*BU(t)$. The law of the chord number is \leavevmode\phantomsection\label{def:law}$p_n(t)=|\ip{e_n}{U(t)\Omega}|^2$, with $p_n=0$ for $n<0$; $\EE$ and
+$\Var$ refer to this law and to the variable $n$, so that $\EE D(t)=\sum_n np_n$.
+
+\leavevmode\phantomsection\label{def:clock}The vacuum variance of $H$ is exactly $h$. With the normalisation of \cite[(2.11)]{AB}, where $\lambda=-\log q$, the
+Hamiltonian is $JH/\sqrt{\lambda h}$, so their time $T$ corresponds to $t=JT\sqrt{h/\lambda}$.
+
+For $t>0$ set
+\begin{equation}\label{eq:scales}
+ f=2\log\cosh t,\quad b=\tanh t,\quad s=\e t,\quad \delta=\frac{\e}{b},\quad x_n=\frac{hn-f}{\e b}=\delta n-\frac{f}{\e b}.
+\end{equation}
+For $s\ge0$ let \leavevmode\phantomsection\label{def:rho}$\rho_s$ be the probability density with Fourier transform
+\begin{equation}\label{eq:cf}
+ \int_\R e^{\ii ux}\rho_s(x)\,\dd x=\frac{e^{-u^2/2-\ii su^3/12}}{\sqrt{1+\ii su/2}},
+\end{equation}
+the root being the one equal to $1$ at $u=0$.
+
+\begin{theorem}[local law]\label{thm:local}
+Fix $\sigma>0$ and integers $J,M\ge0$. There are functions $F_j(x;t,s)$, Schwartz in $x$ uniformly for $s\le\sigma$, with
+$F_0=\rho_s$, and a constant $C$ depending only on $\sigma$, $J$ and $M$, such that for all $q\in(0,1)$ and $t>0$ with
+$s\le\sigma$ and $\delta\le1$
+\begin{equation}\label{eq:local}
+ \sup_{n\in\Z}\,(1+|x_n|)^M\Big|\frac{p_n}{\delta}-\sum_{j=0}^J\delta^jF_j(x_n;t,s)\Big|\le C\delta^{J+1}.
+\end{equation}
+For $s>0$,
+\begin{equation}\label{eq:airy}
+ \rho_s(x)=\frac{2\sqrt{2\pi}}{s^{2/3}}\,e^{4/(3s^2)+2x/s}\Ai\Big(\frac{x}{s^{1/3}}+\frac1{s^{4/3}}\Big)^{2}.
+\end{equation}
+Let \leavevmode\phantomsection\label{def:mu}$\mu=\log2-\tfrac12$ and let $s$ be restricted to a compact interval $[s_1,s_2]\subset(0,\infty)$. Then, as $\delta\to0$,
+\begin{equation}\label{eq:shift}
+ \sup_{n\in\Z}\,(1+|x_n|)^M\Big|\frac{p_n}{\delta}-\rho_{s-\delta}(x_n-\mu\delta)\Big|\le C\delta^2 .
+\end{equation}
+Let $a$ be a zero of $\Ai$, \leavevmode\phantomsection\label{def:zero}$z(s)=s^{1/3}a-1/s$ the corresponding zero of $\rho_s$ and
+$\kappa(s)=2\sqrt{2\pi}\,s^{-4/3}e^{4/(3s^2)+2z(s)/s}\Ai'(a)^2$. For sites with $r=(x_n-z(s))/\delta$ bounded,
+\begin{equation}\label{eq:zero}
+ \frac{p_n}{\delta^3}=\Big(\sqrt{\kappa(s)}\,\big|r-\mu+z'(s)\big|+O(\delta)\Big)^2 .
+\end{equation}
+\end{theorem}
+
+The constant in \eqref{eq:shift} depends only on $s_1$, $s_2$ and $M$, and the one in \eqref{eq:zero} also on $a$ and on the
+bound for $r$. The profiles $F_j$ are given by \eqref{eq:operators}, \eqref{eq:transport} and \eqref{eq:profiles}. Since $\delta=\e/\tanh t$,
+the condition $\delta\le1$ excludes only times below about $\sqrt h$, and $\delta\to0$ means $h\to0$ with $t/\sqrt h\to\infty$.
+
+The next theorem holds at fixed $q$ and all times. Put
+\begin{equation}\label{eq:Vdef}
+ V=\ii(A-A^*),\qquad\Lambda=\sqrt{4-H^2},\qquad c=\frac1{1+q}.
+\end{equation}
+
+\begin{theorem}[the velocity]\label{thm:velocity}
+Let $q\in[0,1)$, $t\in\R$ and
+\begin{equation}\label{eq:psi}
+ \psi(t)=\cosh(c\Lambda t)+V\,\frac{\sinh(c\Lambda t)}{\Lambda},
+\end{equation}
+where $\Lambda^{-1}\sinh(c\Lambda t)=\sum_{k\ge0}(ct)^{2k+1}\Lambda^{2k}/(2k+1)!$. Then $\psi(t)$ is invertible,
+$\tfrac{\dd}{\dd t}D(t)=V(t)/h$ on the domain $\Dom D$ of $D$,
+\leavevmode\phantomsection\label{def:dom}
+\begin{equation}\label{eq:exact}
+ V(t)=c^{-1}\psi(t)^{-1}\psi'(t)\qquad\text{and}\qquad q^{D(t)}=\psi(t)^{-1}\,q^{D}\,\psi(t)^{-*}.
+\end{equation}
+\end{theorem}
+
+The pair $H$, $q^{-D}$ satisfies the relations of the Askey--Wilson algebra \cite{Zhe91}, and for the dual operator the Heisenberg
+equation was solved by Odake and Sasaki \cite{OdS}; \eqref{eq:exact} is the form that we use for the length. If $H$ and $V$ are
+replaced by $0$ and $c$ by $1/2$, then $\psi=\cosh t$ and $q^{D}=\cosh^{-2}t$, which is the classical curve.
+
+\begin{corollary}[mean, variance, third cumulant]\label{cor:moments}
+Fix $\sigma>0$ and $t_0>0$.
+\begin{enumerate}
+\item Uniformly for $t_0\le t\le\sigma/\e$,
+\begin{equation}\label{eq:mean}
+ \EE D(t)=\frac{2\log\cosh t}{h}+\frac34\,t\tanh t-\log\cosh t-\frac14\tanh^2t-\frac{3}{64}\,ht+O(h).
+\end{equation}
+\item Uniformly for $\e\le\tanh t$ and $\e t\le\sigma$,
+\begin{equation}\label{eq:var}
+ \Var D(t)=\frac{\tanh^2t}{h}+\frac{t^2}{8}\tanh^2t-\frac t4\tanh^3t+O(1).
+\end{equation}
+\item Uniformly for $\e\le\tanh t$ and $\e t\le\sigma$,
+\begin{equation}\label{eq:third}
+ \EE\big(D(t)-\EE D(t)\big)^3=\delta^{-3}\Big(\frac s2-\frac{s^3}8+O(\delta)\Big).
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+For bounded $t$ the first two parts are \cite[Theorem~5.1(i),(ii)]{Shm26}, and the third part says only that the cumulant is
+$O(h^{-1})$, which is \cite[Theorem~5.1(iii)]{Shm26}; a formal one-loop expression for it at bounded times is
+\cite[(7.9)]{AB}. The corollary covers the whole range up to $t=\sigma h^{-1/2}$.
+
+\leavevmode\phantomsection\label{def:tau}In the variable $\tau=JT$ of \cite{AB}, which is also the variable of \cite{Shm26} with $J=1$, one has
+$t=\tau\sqrt{h/\lambda}$ and $h=\lambda-\lambda^2/2+O(\lambda^3)$. Together with \cite[Theorem~5.1]{Shm26} for small times,
+\eqref{eq:mean} and \eqref{eq:var} give, uniformly for $0<\lambda\le1$ and $0\le\tau\le\sigma\lambda^{-1/2}$,
+\begin{equation}\label{eq:lambdaform}
+\begin{aligned}
+ \EE D&=\frac{2}{\lambda}\log\cosh\tau+\frac14\big(\tau\tanh\tau-\tanh^2\tau\big)+\frac{7}{192}\,\lambda\tau+O(\lambda),\\
+ \Var D&=\frac{\tanh^2\tau}{\lambda}+\frac{\tau^2}{8}\tanh^2\tau-\frac\tau4\tanh^3\tau+O(1).
+\end{aligned}
+\end{equation}
+The first two terms of the mean are the one-loop formula \cite[(1.13)]{AB}, and $7\lambda\tau/192$ agrees with the third term of the
+large-time slope \cite[(1.19)]{AB}. In particular the error in \cite[Theorem~5.1(i)]{Shm26} is at most $C\lambda(1+\tau)$ for
+$\tau\le\sigma\lambda^{-1/2}$. That paper asks whether this holds up to times $\tau$ of order $1/\lambda$; the larger range remains open. The terms $t^2/8$ in \eqref{eq:var} and $-t^3/8$ in the third cumulant at large
+$t$ agree with the limits $\lambda\to0$ of the coefficients in \cite[(8.20)--(8.21)]{AB}. The cubic phase in \eqref{eq:cf} is what
+produces the sign of the third cumulant at small $s$: an independent standard normal variable minus $s/4$ times the square of
+another one has the same first two cumulants as $\rho_s$ and the same term $-s^3/8$, but not the term $s/2$.
+
+\section{The velocity}\label{sec:velocity}
+
+The second derivative of the chord number is a function of its first derivative and of $H$. This Riccati equation gives
+Theorem~\ref{thm:velocity} and the limit of the velocity at long times.
+
+\begin{proof}[Proof of Theorem~\ref{thm:velocity}]
+All operators $A$, $A^*$, $H$, $V$ are bounded and $U(t)$ is norm differentiable. The commutation relations $[A,D]=A$ and
+$[A^*,D]=-A^*$ give $\frac{\dd}{\dd t}D(t)=h^{-1}V(t)$ on $\Dom D$. Since $A^*A=1-q^D$ and $AA^*=1-q^{D+1}$, a direct computation gives
+$\frac{\dd}{\dd t}V(t)=\frac{2}{h}\,(AA^*-A^*A)(t)=2q^{D(t)}$ and $H^2+V^2=4-2(1+q)q^D$ (these two identities are \cite[Lemma~2.1]{Shm26} in the present
+units). As $H$ commutes with $U(t)$,
+\begin{equation}\label{eq:riccati}
+ \frac{\dd}{\dd t}V(t)=2q^{D(t)}=c\,\big(\Lambda^2-V(t)^2\big).
+\end{equation}
+This Riccati equation is linearised in the usual way. \leavevmode\phantomsection\label{def:lin}Let $W$ solve $W'=cWV(t)$, $W(0)=1$. The solution of the linear equation
+$Y'=-cV(t)Y$, $Y(0)=1$, is a two-sided inverse of $W$. By \eqref{eq:riccati},
+\[
+ W''=c^2WV(t)^2+c^2W\big(\Lambda^2-V(t)^2\big)=c^2W\Lambda^2,\qquad W(0)=1,\quad W'(0)=cV,
+\]
+so $W=\psi$. Hence $\psi(t)$ is invertible and $V(t)=\psi^{-1}\psi'/c$. \leavevmode\phantomsection\label{def:alpha}For the last identity put
+$\alpha=\cosh(c\Lambda t)$, $\beta=\Lambda^{-1}\sinh(c\Lambda t)$, which commute with $\Lambda$ and satisfy
+$\alpha^2-\Lambda^2\beta^2=1$, and $\varphi=\psi'/c=\Lambda^2\beta+V\alpha$. Then $V(t)=\psi^{-1}\varphi=\varphi^*\psi^{-*}$, and
+expanding with $\psi=\alpha+V\beta$ gives
+\[
+ \psi\Lambda^2\psi^*-\varphi\varphi^*=\Lambda^2\big(\alpha^2-\Lambda^2\beta^2\big)-V\big(\alpha^2-\Lambda^2\beta^2\big)V
+ =\Lambda^2-V^2.
+\]
+Therefore $\Lambda^2-V(t)^2=\psi^{-1}(\Lambda^2-V^2)\psi^{-*}$. By \eqref{eq:riccati} at times $t$ and $0$ the two sides are
+$2q^{D(t)}/c$ and $\psi^{-1}(2q^D/c)\psi^{-*}$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:Vinf}We also need the long-time limit. The increments of $V(t)$ are positive by \eqref{eq:riccati} and $\|V(t)\|\le2$. A
+positive operator $Q$ with $\|Q\|\le4$ satisfies $\|Qv\|^2\le4\ip v{Qv}$, so $V(t)$ converges strongly as $t\to\infty$ to some
+$V(\infty)$. Then $V'(t)$ converges strongly by \eqref{eq:riccati}, and its limit is a positive operator whose quadratic form
+vanishes, since $\ip v{V(t)v}$ is bounded; hence the limit is zero and $V(\infty)^2=\Lambda^2$. Moreover $hD(t)/t$ converges on
+$\Dom D$ to $V(\infty)$, and $D(t)\ge0$. Therefore
+\begin{equation}\label{eq:terminal}
+ V(\infty)=\sqrt{4-H^2}=\Lambda .
+\end{equation}
+
+\section{The velocity in powers of \texorpdfstring{$\sqrt h$}{the square root of h}}\label{sec:expansion}
+
+\leavevmode\phantomsection\label{def:spaces}On $\cS=\bigcap_{\nu\ge0}\Dom(1+D)^\nu$ we use the norms $\|v\|_\nu=\|(1+D)^\nu v\|$. Shifts with bounded coefficients
+are bounded in each of these norms, so the series for $U(t)$ preserves $\cS$ and may be differentiated there at fixed $h$. Let
+\leavevmode\phantomsection\label{def:quad}$a_0e_n=\sqrt n\,e_{n-1}$, $a_0\Omega=0$, and $X=a_0+a_0^*$, $P=\ii(a_0-a_0^*)$. A polynomial in $a_0,a_0^*$ of bounded
+degree and coefficients maps $\cS$ to $\cS$, with each norm bounded by a higher norm of the argument.
+
+\begin{lemma}\label{lem:velocity}
+There are self-adjoint polynomials $W_j(t)$ in $a_0,a_0^*$, $j\ge0$, with coefficients bounded uniformly in $t\ge0$, such that for
+every $k$ there are $\nu$ and $C_k$ with
+\begin{equation}\label{eq:approx}
+ \sup_{t\ge0}\Big\|\Big(V(t)-\sum_{j=0}^k\e^jW_j(t)\Big)v\Big\|\le C_k\e^{k+1}\|v\|_\nu\qquad(0<\e<1,\ v\in\cS).
+\end{equation}
+The coefficients tend to limits $W_j(\infty)$ at rate $O_j((1+t)^{m_j}e^{-2t})$ for some $m_j$, $W_j(\infty)=0$ for odd $j$, and
+$(-1)^DW_j(t)(-1)^D=(-1)^jW_j(t)$. Moreover $W_0=2\tanh t$, $W_1=(1-b^2)P$ and
+\begin{equation}\label{eq:W2}
+ W_2=(1-b^2)\Big(t-\frac{t+\sinh t\cosh t}{4}X^2-\frac b2P^2\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First expand $H$ and $V=V(0)$. For $n\ge1$ the coefficient of $A$ is
+$\sqrt{1-q^n}=\e\sqrt n\,\big(n^{-1}\sum_{l<n}(1-\e^2)^l\big)^{1/2}$. When $n\e^2\le\frac12$ the average is at least $\frac12$ and its
+$j$th derivative in $\e^2$ is at most $n^j$, so Taylor's formula in $\e^2$ to degree $j$ leaves a remainder $O_j((n\e^2)^{j+1})$.
+The same bound holds for $n\e^2>\frac12$, since both the root and the Taylor polynomial are then controlled by powers of $n\e^2$.
+The Taylor coefficients of the average are polynomials in $n$, because $\sum_{l<n}\binom lj=\binom n{j+1}$. Hence $H$ and $V$
+have expansions to every order between the spaces above, with polynomials in $a_0$, $a_0^*$ as coefficients, in odd powers of $\e$
+only, each coefficient changing the parity of $n$. They begin with $\e X$ and $\e P$. These expansions may be composed by
+increasing $\nu$.
+
+\leavevmode\phantomsection\label{def:Qj}Now match powers of $\e$ in \eqref{eq:riccati}, where $c=1/(2-\e^2)$. The leading term is the scalar $W_0=2\tanh t=2b$. For
+$j\ge1$,
+\[
+ W_j'+2b\,W_j=Q_j,\qquad Q_j=[\e^j]\,c\,\Big(4-H^2-\Big(\sum_{i<j}\e^iW_i\Big)^2\Big),
+\]
+with $W_j(0)$ the coefficient of $\e^j$ in $V$. By induction the $W_j$ are self-adjoint with the parity stated, and if $Q_j$ tends
+to a limit $Q_j(\infty)$ at the stated rate, then $W_j-Q_j(\infty)/2$ solves an equation whose right side is a polynomial in $t$
+times $e^{-2t}$; integrating it with the factor $\cosh^2t$ gives the same type of decay. This proves the claims on the
+coefficients, apart from $W_j(\infty)=0$ for odd $j$. For $j=1$ we have $Q_1=0$ and $W_1(0)=P$; for $j=2$,
+$Q_2=(1-b^2)-\frac12X^2-\frac12(1-b^2)^2P^2$ and $W_2(0)=0$, and integrating gives \eqref{eq:W2}.
+
+The limits solve the stationary equation as a formal series beginning with $2$, and this determines them. The expansion of
+$\Lambda=\sqrt{4-H^2}$ solves the same equation: the Taylor polynomial of $\sqrt{4-y^2}$ of degree $2l$ has a remainder at most
+$C_l|y|^{2l+2}$ on $[-2,2]$, so the spectral theorem and the bound on $H^{2l+2}$ expand $\Lambda$ on $\cS$, in even powers of $\e$.
+Hence $\sum\e^jW_j(\infty)$ is the expansion of $V(\infty)$, see \eqref{eq:terminal}.
+
+It remains to prove \eqref{eq:approx}. Fix a large integer $K$, \leavevmode\phantomsection\label{def:Delta}put $W=\sum_{j\le K}\e^jW_j$ and $\Delta=V(t)-W$. On $\cS$
+\[
+ \Delta'=-c\,\big(V(t)+2b\big)\Delta-c\,\Delta\,(W-2b)+\big(c\,(4-H^2-W^2)-W'\big).
+\]
+The last bracket and $\Delta(0)$ are $O_K(\e^{K+1})$ from a higher norm to norm zero. The propagator of $-c(V(t)+2b)$ has norm
+at most $\exp\big(c\int_0^\infty(2-2b)\,\dd t\big)\le4$, as is seen by differentiating the squared norm and using $V(t)\ge-2$. By
+variation of constants,
+\[
+ \|\Delta(t)v\|\le C\e^{K+1}(1+t)\|v\|_\nu+4c\int_0^t\big\|\Delta(l)\,(W(l)-2b(l))\,v\big\|\,\dd l .
+\]
+Iterate $K+1$ times. Each factor $W-2b$ costs $O(\e)$ between weighted spaces, and the last $\Delta$ is estimated by
+$\|V(t)\|\le2$ and the bound on $W$. After finitely many increases of $\nu$ this gives
+$\|\Delta(t)v\|\le C_K\e^{K+1}(1+t)^{K+2}\|v\|_\nu$.
+
+Take $K=2k+4$ and $t_1=(K+2)\log(1/\e)$. Up to time $t_1$ the last bound implies \eqref{eq:approx} after the terms of degree above
+$k$ are dropped. At $t_1$, comparison with \eqref{eq:terminal} to order $K$ gives
+$\|(V(\infty)-V(t_1))v\|\le C_K\e^K\|v\|_\nu$. For $t\ge t_1$ the monotonicity of $V(t)$ gives
+\[
+ \|(V(\infty)-V(t))v\|^2\le4\,\big\langle v,(V(\infty)-V(t_1))v\big\rangle ,
+\]
+and the coefficients retained differ there negligibly from their limits.
+\end{proof}
+
+\section{From operators to single sites}\label{sec:sites}
+
+\subsection{The rescaled observable}
+\leavevmode\phantomsection\label{def:Y}Put $Y=(hD(t)-f)/(\e b)$ and, for $j\ge3$, $I_j(t)=\int_0^t(W_j(l)-W_j(\infty))\,\dd l$. Define
+\begin{equation}\label{eq:operators}
+ \begin{aligned}
+ B_0&=P-sX^2/4,\qquad B_1=D+tb-\log\cosh t-b^2P^2/4,\\
+ B_j&=b^{\,j-1}\big(I_{j+1}(t)+s\,W_{j+2}(\infty)\big)\qquad(j\ge2).
+ \end{aligned}
+\end{equation}
+These polynomials have bounded coefficients for $s\le\sigma$, by the decay of the transients and since
+$0\le tb-\log\cosh t\le\log2$. We claim that for every $J$, uniformly for $s\le\sigma$ and $\delta\le1$,
+\begin{equation}\label{eq:Y}
+ \Big\|\Big(Y-\sum_{j=0}^J\delta^jB_j\Big)v\Big\|\le C_J\,\delta^{J+1}\|v\|_\nu\qquad(v\in\cS).
+\end{equation}
+Indeed $hD(t)=hD+\int_0^tV(l)\,\dd l$. Insert \eqref{eq:approx} with $k=J+2$. The error is at most
+$C\e^{J+2}t/b=C\e^{J+1}s/b\le C\sigma\delta^{J+1}$. The term of order zero integrates to $f$, the initial value contributes
+$\delta D$, the first order term is $\int_0^t(1-b^2)P/b=P$ times $1$, and the integral of \eqref{eq:W2} is
+$tb-\log\cosh t-tbX^2/4-b^2P^2/4$, which carries the factor $\e/b=\delta$; its term $-\delta tbX^2/4$ equals $-sX^2/4$. For
+$i\ge3$ the order $\e^i$ gives $\delta^{i-1}b^{i-2}I_i$ and $s\,\delta^{i-2}b^{i-3}W_i(\infty)$, and $W_3(\infty)=0$. Collecting
+equal powers of $\delta$ gives \eqref{eq:operators} and \eqref{eq:Y}.
+
+\subsection{Low Fourier frequencies}
+\leavevmode\phantomsection\label{def:rep}Realise the chain on $L^2(\R,\dd y)$ with $g(y)=(2\pi)^{-1/4}e^{-y^2/4}$ and $a_0=\partial_y+y/2$. Then
+$e_n=(a_0^*)^ng/\sqrt{n!}$ is an orthonormal basis (the Hermite functions), $\Omega=g$, $X=y$, $P=2\ii\partial_y$ and
+$D=-\partial_y^2+y^2/4-1/2$. Schwartz functions belong to $\cS$. The unitary group of $B_0$ is
+\begin{equation}\label{eq:Gu}
+ G_uv(y)=\exp\Big(-\frac{\ii s}{4}\Big[u(y-u)^2+\frac{u^3}3\Big]\Big)\,v(y-2u),
+\end{equation}
+because $B_0=\Theta_s^*P\,\Theta_s$ with $\Theta_s$ the multiplication by $e^{\ii sy^3/24}$. For $v$ with finitely many coordinates
+in the basis $(e_n)$ define
+\begin{equation}\label{eq:transport}
+ T_0(u)v=G_uv,\qquad T_j(u)v=\ii\sum_{l=1}^j\int_0^uG_{u-w}B_l\,T_{j-l}(w)v\,\dd w .
+\end{equation}
+Then $T_j(u)v$ is $G_ug$ times a polynomial in $u$ and $y$ with coefficients bounded for $s\le\sigma$: differentiating the
+translated Gaussian and phase multiplies by polynomials, and $G_{u-w}$ translates such a multiplier while taking $G_wg$ to $G_ug$.
+For two such vectors $v,w$ put
+\begin{equation}\label{eq:profiles}
+ \Phi_j^{wv}(u)=\ip{w}{T_j(u)v},\qquad F_j^{wv}(x)=\frac1{2\pi}\int_\R e^{-\ii ux}\,\Phi_j^{wv}(u)\,\dd u,\qquad
+ F_j=F_j^{\Omega\Omega}.
+\end{equation}
+Since $g(y)g(y-2u)=e^{-u^2/2}g(y-u)^2$, all derivatives of $\Phi_j^{wv}$ are bounded by polynomials in $|u|$ times $e^{-u^2/2}$.
+Hence $F_j^{wv}$ is a Schwartz function, uniformly for $s\le\sigma$, and the same holds for its derivatives in $s$ at fixed $t$.
+
+Let $\chi^{wv}(u)=\ip{w}{e^{\ii uY}v}$. Differentiate $e^{\ii(u-l)Y}\sum_{j\le J}\delta^jT_j(l)v$ in $l$. By \eqref{eq:transport}
+the result is $-\ii e^{\ii(u-l)Y}\sum_{k\le J}\delta^k\big(Y-\sum_{i\le J-k}\delta^iB_i\big)T_k(l)v$, and by \eqref{eq:Y} its norm
+is at most $C\delta^{J+1}(1+|l|)^{A}$ for some $A$. Integrating from $0$ to $u$ gives, with $A=A_J$,
+\begin{equation}\label{eq:low}
+ \Big|\chi^{wv}(u)-\sum_{j\le J}\delta^j\Phi_j^{wv}(u)\Big|\le C\delta^{J+1}(1+|u|)^{A_J+1}.
+\end{equation}
+
+\subsection{The rest of the Fourier period}\label{sec:high}
+The variable $x_n$ lives on a lattice of spacing $\delta$, so we need $\chi^{wv}(u)$ for all $|u|\le\pi/\delta$. Put
+$R=e^{\ii uY}$, $Z=U(t)^*AU(t)=(H-\ii V(t))/2$ and $\zeta=e^{\ii u\delta}$. Since $A$ lowers the site by one, $ZR=\zeta RZ$. Write
+$Z=-\ii b+E$. The commutation rule becomes $\ii b(1-\zeta)R=ER-\zeta RE$, that is
+\begin{equation}\label{eq:lower}
+ \ii b(1-\zeta)\,\chi^{wv}(u)=\ip{E^*w}{Rv}-\zeta\ip{w}{REv}.
+\end{equation}
+By Lemma~\ref{lem:velocity} and the expansion of $H$, on vectors with finitely many coordinates both $E$ and $E^*$ are sums
+$\sum_{j=1}^k\e^jE_j$ of banded operators with bounded entries there, up to an error of norm $O(\e^{k+1})$. We claim that for
+every integer $k\ge0$
+\begin{equation}\label{eq:high}
+ |\chi^{wv}(u)|\le C_{v,w,k}(1+|u|)^{-k}\qquad(|u|\le\pi/\delta).
+\end{equation}
+For $|u|\le1$ or $k=0$ this is unitarity. Otherwise $b|1-\zeta|\ge2\e|u|/\pi$. Assume the claim for $k-1$ and all such pairs, and
+insert the expansions of $E$ and $E^*$ to order $k$ into \eqref{eq:lower}. After division by $\ii b(1-\zeta)$ the finite terms are
+$O(|u|^{-k})$ by induction, applied to the enlarged finite set of vectors, and the error is $O(\e^k/|u|)$, which is
+$O(|u|^{-k-1})$ because $\e|u|\le\pi b$. No bound on $E$ in operator norm on the whole space is used.
+
+\subsection{Inversion with polynomial weights}
+\leavevmode\phantomsection\label{def:pwv}Let $p_n^{wv}=\overline{\ip{e_n}{U(t)w}}\,\ip{e_n}{U(t)v}$, so that $p_n=p_n^{\Omega\Omega}$. Then
+$\chi^{wv}(u)=\sum_np_n^{wv}e^{\ii ux_n}$ and
+\[
+ \delta^{-1}p_n^{wv}=\frac1{2\pi}\int_{-\pi/\delta}^{\pi/\delta}e^{-\ii ux_n}\chi^{wv}(u)\,\dd u .
+\]
+\leavevmode\phantomsection\label{def:eta}Use \eqref{eq:low} at order $J+1$ for $|u|\le\delta^{-\eta}$ with $0<\eta<1/(A_{J+1}+2)$. The integrated error is $O(\delta^{J+1})$,
+as is the last profile. On the rest of the period use \eqref{eq:high} with $\eta(k-1)>J+1$, and for the tails of the profiles their
+Gaussian decay. This proves \eqref{eq:local} for $M=0$ and every pair $v,w$.
+
+\leavevmode\phantomsection\label{def:moments}To add the weight we first bound moments crudely. For a unit vector $v$ with finitely many coordinates let
+$\M_l(t)=\ip{U(t)v}{(1+D)^lU(t)v}$, $l\ge1$. Comparing adjacent powers and using $\sqrt{1-q^n}\le\e\sqrt n$ gives
+$|\M_l'|\le C_l\e^{-1}\ip{Uv}{(1+D)^{l-1/2}Uv}\le C_l\e^{-1}\M_l^{1-1/(2l)}$, hence $\M_l\le C(1+t/\e)^{2l}$. For $t\le1$ one has
+$b\ge t/2$ and $f\le t^2$, so $t/\e\le2/\delta$ and $f/(\e b)\le4/\delta$. For $t\ge1$ both $t/\e$ and $f/(\e b)$ are at most
+$C\delta^{-2}$. Consequently $\sum_n(1+|x_n|)^l|p_n^{wv}|\le C\delta^{-3l}$. Therefore on $|x_n|>\delta^{-4}$ the weighted density
+$(1+|x_n|)^M|p_n^{wv}|/\delta$ is at most $C\delta^{4(l-M)-3l-1}$ for $l>M$. Take $l\ge4M+J+2$ and use the rapid decay of the
+profiles there. On the remaining region apply the unweighted expansion to order $J+4M$ and then discard the extra profiles, which
+are Schwartz. This proves \eqref{eq:local}, also for every pair $v,w$.
+
+\section{The limit, its zeros and the moments}\label{sec:zeros}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+The expansion \eqref{eq:local} was proved in Section~\ref{sec:sites}. For $F_0=\rho_s$, Gaussian integration of $\ip g{G_ug}$ with
+\eqref{eq:Gu} gives the right side of \eqref{eq:cf}. \leavevmode\phantomsection\label{def:amp}The spectral representation of $B_0=\Theta_s^*P\Theta_s$ is
+\begin{equation}\label{eq:amplitude}
+ A_v(x,s)=\frac1{\sqrt{4\pi}}\int_\R e^{\ii xy/2+\ii sy^3/24}\,v(y)\,\dd y,\qquad F_0^{wv}=\overline{A_w}\,A_v .
+\end{equation}
+For $v=g$ \leavevmode\phantomsection\label{def:subs}put $y=2s^{-1/3}l$, $d=s^{-2/3}$ and $c_0=xs^{-1/3}$; the exponent becomes $\ii(l^3/3+c_0l)-dl^2$. The substitution
+$l=m-\ii d$ turns it into $\ii\big(m^3/3+(c_0+d^2)m\big)+2d^3/3+c_0d$ with $m$ on the line $\R+\ii d$. The integral of the
+oscillatory factor over the real line is $2\pi\Ai(c_0+d^2)$ \cite[(9.5.1)]{DLMF}; the line may be moved there, since on the
+vertical sides at $\pm L$ the integrand is at most $C e^{-vL^2}$ at height $v$. Squaring the amplitude gives \eqref{eq:airy}.
+
+For $s$ in a compact subset of $(0,\infty)$ we have $t=s/\e\to\infty$, and $D=(X^2+P^2)/4-1/2$ gives
+\[
+ B_1=\mu+X^2/4+O\big((1+t)e^{-2t}\big)
+\]
+with an error smaller than every power of $\delta$. With the principal part in place of $B_1$, \eqref{eq:transport} gives
+$T_1(u)=\ii\mu uG_u-\partial_sG_u$, by differentiating $G_u=e^{\ii uB_0}$ in $s$. Hence
+$F_1^{wv}=-(\mu\partial_x+\partial_s)F_0^{wv}$ up to a negligible error in each Schwartz seminorm, and Taylor's formula together with
+\eqref{eq:local} gives, for every pair $v,w$,
+\begin{equation}\label{eq:shiftmatrix}
+ \delta^{-1}p_n^{wv}=\overline{A_w'}A_v'+O\big(\delta^2(1+|x_n|)^{-M}\big),\qquad
+ A'_v=A_v(x_n-\mu\delta,\,s-\delta).
+\end{equation}
+The case $v=w=\Omega$ is \eqref{eq:shift}.
+
+For \eqref{eq:zero} take $v=\Omega$ and $w=e_1=yg$. Then $A_w=-2\ii\,\partial_xA_v$, which does not vanish at $z(s)$ because the
+zeros of $\Ai$ are simple \cite[(9.9.3)]{DLMF}. So $|A'_w|$ is bounded below for bounded $r$ and small $\delta$. The matrix with
+entries $p_n^{ij}$, $i,j\in\{v,w\}$, has rank one, and therefore
+\[
+ \sqrt{p_n/\delta}=\frac{|p_n^{wv}/\delta|}{\sqrt{p_n^{ww}/\delta}}
+ =\frac{\big|\overline{A'_w}A'_v+O(\delta^2)\big|}{\sqrt{|A'_w|^2+O(\delta^2)}}=|A'_v|+O(\delta^2).
+\]
+Differentiating $A_v(z(s),s)=0$ in $s$ shows that $A'_v=\delta\,(r-\mu+z'(s))\,\partial_xA_v(z(s),s)+O(\delta^2)$, and
+$|\partial_xA_v(z(s),s)|^2=\kappa(s)$ by \eqref{eq:airy}. This proves \eqref{eq:zero}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:moments}]
+By definition $D(t)=f/h+Y/\delta$ in the Heisenberg picture, so $\EE D=f/h+\ip\Omega{Y\Omega}/\delta$ and
+$\Var D=\delta^{-2}\big(\|Y\Omega\|^2-\ip\Omega{Y\Omega}^2\big)$. By Lemma~\ref{lem:velocity} the operators $I_j$ and $W_j(\infty)$
+have the parity $(-1)^j$, so $\ip\Omega{B_j\Omega}$ consists of $\ip\Omega{I_{j+1}\Omega}$ alone when $j$ is odd and of
+$s\ip\Omega{W_{j+2}(\infty)\Omega}$ alone when $j$ is even, $j\ge2$. For the mean use \eqref{eq:Y} with $J=4$. First,
+$\ip\Omega{B_0\Omega}=-s/4$ and $\ip\Omega{B_1\Omega}=tb-\log\cosh t-b^2/4$. Next, $\ip\Omega{H^2\Omega}=h$ exactly and
+$\ip\Omega{H^4\Omega}=h^2(2+q)$, so the expansion $\sqrt{4-H^2}=2-H^2/4-H^4/64-\cdots$ gives
+$\ip\Omega{W_4(\infty)\Omega}=-3/64$. Hence
+\[
+ \frac{\ip\Omega{Y\Omega}}{\delta}=-\frac{s}{4\delta}+tb-\log\cosh t-\frac{b^2}4-\frac3{64}\,\delta bs
+ +\delta^2b^2\ip\Omega{I_4\Omega}+\delta^3b^3s\,\ip\Omega{W_6(\infty)\Omega}+O(\delta^4).
+\]
+Here $s/(4\delta)=tb/4$ and $\delta bs=ht$, the next two terms are $O(h)$, and $\delta^4=O(h^2)$ for $t\ge t_0$. This is
+\eqref{eq:mean}; if $\delta>1$, then $h$ is bounded below and $t$ above, and there is nothing to prove.
+
+\leavevmode\phantomsection\label{def:V01}For the variance use \eqref{eq:Y} with $J=2$:
+\[
+ \|Y\Omega\|^2-\ip\Omega{Y\Omega}^2=V_0+\delta V_1+O(\delta^2),
+\]
+where $V_0$ is the vacuum variance of $B_0$ and $V_1$ twice the symmetrised vacuum covariance of $B_0$ and $B_1$. Now
+$P\Omega=-\ii e_1$, $X^2\Omega=e_0+\sqrt2\,e_2$ and $P^2\Omega=e_0-\sqrt2\,e_2$. Hence
+$B_0\Omega=-\ii e_1-\frac s4(e_0+\sqrt2\,e_2)$, which gives $V_0=\|B_0\Omega\|^2-s^2/16=1+s^2/8$. In $V_1$ only the pair
+$(-sX^2/4,\,-b^2P^2/4)$ contributes, by parity and since $D\Omega=0$. The covariance of $X^2$ and $P^2$ is
+$\ip{X^2\Omega}{P^2\Omega}-1=-2$, so $V_1=-sb^2/4$. Since $V_0/\delta^2=b^2/h+t^2b^2/8$ and
+$V_1/\delta=-tb^3/4$, this is \eqref{eq:var}. Finally, \eqref{eq:local} with $J=0$ and a large $M$ gives
+$\sum_n(x_n-\EE x)^3p_n=\int(x+s/4)^3\rho_s(x)\,\dd x+O(\delta)$, the error of the Riemann sum being $O(\delta)$ for a Schwartz
+function, and \eqref{eq:cf} gives the integral $s/2-s^3/8$.
+For \eqref{eq:lambdaform} with $\tau$ bounded away from $0$, put $t=\tau\sqrt{h/\lambda}$ in \eqref{eq:mean} and \eqref{eq:var}
+and use $t=\tau\big(1-\tfrac h4-\tfrac{7h^2}{96}+O(h^3)\big)$ and $\lambda=h+\tfrac{h^2}2+\tfrac{h^3}3+O(h^4)$. For small $\tau$
+it is \cite[Theorem~5.1(i),(ii)]{Shm26}.
+\end{proof}
+
+\section{Numerical experiments}\label{sec:numerics}
+
+The amplitudes $\ip{e_n}{U(t)\Omega}$ were computed by the Jacobi--Anger expansion \cite[(10.12.1), (10.12.3)]{DLMF}
+\[
+ U(t)\Omega\approx J_0(z_0)\Omega+2\sum_{k=1}^{K_c}(-\ii)^kJ_k(z_0)\,\mathcal T_k(H/2)\,\Omega,\qquad z_0=\frac{2t}{h},\quad
+ K_c=\big\lceil z_0+14(z_0+1)^{1/3}+40\big\rceil,
+\]
+with \leavevmode\phantomsection\label{def:numerics}Bessel functions $J_k$ and Chebyshev polynomials $\mathcal T_k$, on the chain cut after
+$f/h+30\max(t,h^{-1/2})+80$ sites. We took $h=m^{-2}$ with integers $m$ up to $40$, so that $t=sm$, up to $t=90$. For $h=5^{-2},8^{-2},10^{-2}$
+the result agrees with a diagonalisation of the same finite matrix to within $10^{-12}$. The programs are \texttt{walk.py} and
+\texttt{box\_run.py}; all computations are in floating point and are checks, not part of the proofs.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_profiles.pdf}
+\caption{The density $p_n/\delta$ for two values of $h$, the limit $\rho_s$ and the Gaussian with the same mean $-s/4$ and variance
+$1+s^2/8$.}\label{fig:profiles}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\textwidth]{figures/fig_log.pdf}
+\leavevmode\phantomsection\label{def:normals}\caption{The case $s=3$ on a logarithmic scale. The walk follows the fringes of $\rho_3$ down to the fourth of them. The
+dash-dotted curve is the density of $N-\frac s4N'^2$ for independent standard normal $N,N'$, which drops the cubic phase of
+\eqref{eq:cf}.}\label{fig:log}
+\end{figure}
+
+Figure~\ref{fig:profiles} compares the chain with $\rho_s$ at four values of $s$, and Figure~\ref{fig:log} shows the
+fringes at $s=3$. Table~\ref{tab:errors} lists \leavevmode\phantomsection\label{def:errors}the largest errors $E_1$ of the first approximation and $E_2$ of the shifted profile in
+\eqref{eq:shift}. Divided by $\delta$ and by $\delta^2$ they settle, as they should. The third cumulant of $x_n$
+approaches $s/2-s^3/8$ (Figure~\ref{fig:rates}). With the weight $(1+|x_n|)^3$ the error divided by $\delta$ stays
+below $5.2$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrccccc@{}}
+\toprule
+$s$ & $h^{-1/2}$ & $\delta$ & $E_1/\delta$ & $E_2/\delta^2$ & third cumulant & $s/2-s^3/8$\\
+\midrule
+$0.5$ & $10$ & $0.100$ & $0.149$ & $0.049$ & $\phantom-0.19$ & $\phantom-0.23$\\
+$0.5$ & $40$ & $0.025$ & $0.149$ & $0.048$ & $\phantom-0.22$ & \\
+$1$ & $10$ & $0.100$ & $0.132$ & $0.043$ & $\phantom-0.36$ & $\phantom-0.38$\\
+$1$ & $40$ & $0.025$ & $0.131$ & $0.042$ & $\phantom-0.37$ & \\
+$2$ & $10$ & $0.100$ & $0.099$ & $0.031$ & $\phantom-0.09$ & $\phantom-0.00$\\
+$2$ & $30$ & $0.033$ & $0.098$ & $0.030$ & $\phantom-0.03$ & \\
+$3$ & $10$ & $0.100$ & $0.077$ & $0.022$ & $-1.61$ & $-1.88$\\
+$3$ & $30$ & $0.033$ & $0.076$ & $0.022$ & $-1.78$ & \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Errors of the local law at $h^{-1/2}=m$ and $t=sm$. Here
+$E_1=\sup|p_n/\delta-\rho_s(x_n)|$ and
+$E_2=\sup|p_n/\delta-\rho_{s-\delta}(x_n-\mu\delta)|$, both over $|x_n|<40$.}\label{tab:errors}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_rates.pdf}
+\caption{Left: largest error against $\delta$, for $\rho_s$ (circles) and for the shifted profile (squares). Right: third cumulant
+of $x_n$; stars mark $s/2-s^3/8$, crosses mark $-s^3/8$, the value without the cubic phase.}\label{fig:rates}
+\end{figure}
+
+Next to a zero the statement \eqref{eq:zero} predicts values of size $\delta^3$ that depend strongly on the position of the
+lattice (Figure~\ref{fig:nodes}). For $s=3$, $h=13^{-2}$ and the first zero the two nearest sites have $r=-0.545$ and $r=0.455$,
+with $p_n/\delta^3=0.0547$ and $2.2\cdot10^{-5}$; the leading terms in \eqref{eq:zero} are $0.0561$ and $2.0\cdot10^{-7}$. The
+second site is nearly on the minimum at $r=\mu-z'(3)\approx0.457$, where the relative accuracy of the leading term is lost and only
+the bound $O(\delta^5)$ remains.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_nodes.pdf}
+\caption{Values of $p_n/\delta^3$ at sites near a zero of $\rho_s$, for several $h=m^{-2}$, against the parabola
+$\kappa(s)\,(r-\mu+z'(s))^2$ of \eqref{eq:zero}.}\label{fig:nodes}
+\end{figure}
+
+Finally, Figure~\ref{fig:moments} tests Corollary~\ref{cor:moments} for $h=4^{-2},8^{-2},16^{-2}$ and $t\le3m$. After the terms
+displayed in \eqref{eq:mean} are subtracted, the error in the mean divided by $h$ lies between $0.02$ and $0.06$. The error in the
+variance after \eqref{eq:var} lies between $-0.13$ and $0.15$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_moments.pdf}
+\caption{Left: $\EE D-f/h$ against $t$, with the formula \eqref{eq:mean}. Middle: the remaining error in the mean divided by $h$.
+Right: the remaining error in the variance.}\label{fig:moments}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\textbf{Longer times.} How large can $s$ be, as a function of $h$, before the local law fails or needs other coordinates? At
+fixed $q$ the law of $D(t)/t$ has a limit as $t\to\infty$ \cite[Theorem~7.1]{Shm26}. In the
+proof $s$ is a bounded parameter. It enters the generator $B_0=P-sX^2/4$, so the vectors $T_j(u)v$ grow polynomially in $s$ and
+$u$, and the constants in \eqref{eq:low} and in the moment bounds are not tracked in $s$.
+
+\textbf{A direct proof.} Formula \eqref{eq:exact} determines the law of $D(t)$ for every $q$. Can Theorem~\ref{thm:local} be read
+off from it, with explicit constants? The step that is missing is an asymptotic analysis of $\psi(t)^{-1}$ at $t$ of order
+$h^{-1/2}$. The operators $V$ and $\Lambda$ in $\psi$ do not commute, so the spectral theorem for one of them does not suffice.
+
+\textbf{Finite $N$.} \leavevmode\phantomsection\label{def:finiteN}In the SYK model with finitely many fermions the chord rules hold up to errors that vanish as that number
+grows. How small must they be for the fringes of Figure~\ref{fig:plane}, whose dark lines lie at probabilities of order $h^{3/2}$, to be
+visible? The proof starts from the chain \eqref{eq:chain}, which is the limit $N\to\infty$. The corrections at finite $N$ are
+not operators on this chain, and we have no estimate of them that is uniform for times of order $h^{-1/2}$.
+
+\textbf{Finite temperature.} What replaces $\rho_s$ when the vacuum is replaced by the thermofield double at inverse temperature
+$\beta>0$? The proof uses that the initial vector has bounded moments of $D$ and that $D\Omega=0$. A thermal initial vector has
+chord number of order $1/h$ already at $t=0$, and the expansion of Lemma~\ref{lem:velocity} around the vacuum does not apply to it.
+
+\textbf{Matter chords.} Is there a local law for the length of the two-sided wormhole with one particle inserted? The chain is then
+replaced by a model on two chord numbers, for which we know no analogue of the Riccati equation \eqref{eq:riccati}.
+
+\section*{Data and code availability}
+No external data were used. The programs are in the folder \texttt{anc} of
+\url{https://github.com/yspennstate/dssyk-chord-local-law}. The numbers of Section~\ref{sec:numerics} are computed by
+\texttt{walk.py} and \texttt{box\_run.py}, the figures are drawn by \texttt{figs.py}, and \texttt{check\_identities.py} compares the
+identities and expansions of Section~\ref{sec:results} with computations on the chain. The programs use NumPy, SciPy and
+Matplotlib. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the \href{https://github.com/yspennstate/math-brain-public}{Math Brain}~\cite{MathBrain,MathBrainPaper}
+and \href{https://github.com/yspennstate/brain-framework-public}{Brain Framework}~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. Three AI agents worked on it in sequence. A Codex agent
+(gpt-6.3-astra, OpenAI) found and proved the local law of Theorem~\ref{thm:local}, with its weighted form, which gives the third
+part of Corollary~\ref{cor:moments}, and wrote a first manuscript. A Claude agent (Claude Sonnet 5.6, Anthropic) then checked the
+proofs line by line, found and proved Theorem~\ref{thm:velocity} and the first two parts of Corollary~\ref{cor:moments}, wrote the
+programs and figures of Section~\ref{sec:numerics}, compared cited statements with their sources and prepared the present text.
+A second Claude agent (Claude Sonnet 5.6, Anthropic) read the proofs again, separated the statements already proved in
+\cite{Shm26}, derived \eqref{eq:lambdaform} and checked the closed forms and expansions numerically.
+The equations of motion used for Theorem~\ref{thm:velocity} and the moments at bounded times are those of \cite{Shm26}.
+No proof assistant was used, and no independent check by a person is claimed. The chord Hilbert space is due to Berkooz,
+Isachenkov, Narovlansky, Torrents and Lin \cite{Ber19,Lin22}, and the Liouville description of the length to Lin and Stanford
+\cite{LS}. The one-loop mean agrees with the formula of Alfinito and Beccaria \cite{AB}. The local law with its expansion and nodal
+values, the closed form \eqref{eq:exact} and the error bounds at times of order $h^{-1/2}$ are the contribution of this work. The author directed the work. The author takes full
+responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AB} E.~Alfinito and M.~Beccaria, \emph{Higher-loop wormhole length in sine-dilaton gravity from DSSYK Krylov complexity}, preprint, 2026, \arxiv{2606.20220}.
+\bibitem{BCMW22} V.~Balasubramanian, P.~Caputa, J.~M. Mag\'an and Q.~Wu, \emph{Quantum chaos and the complexity of spread of states}, Phys. Rev. D \textbf{106} (2022), 046007, \arxiv{2202.06957}.
+\bibitem{Ber19} M.~Berkooz, M.~Isachenkov, V.~Narovlansky and G.~Torrents, \emph{Towards a full solution of the large $N$ double-scaled SYK model}, J. High Energy Phys. (2019), no.~3, 079, \arxiv{1811.02584}.
+\bibitem{BB79} M.~V. Berry and N.~L. Balazs, \emph{Nonspreading wave packets}, Amer. J. Phys. \textbf{47} (1979), 264--267, \doi{10.1119/1.11855}.
+\bibitem{Bos24} L.~Bossi, L.~Griguolo, J.~Papalini, L.~Russo and D.~Seminara, \emph{Sine-dilaton gravity vs double-scaled SYK: exploring one-loop quantum corrections}, preprint, 2024, \arxiv{2411.15957}.
+\bibitem{Ch} D.~Chakraborty, \emph{Universality and emergent classicality in Krylov space}, preprint, 2026, \arxiv{2611.03188}.
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, equations 9.5.1, 9.9.3, 10.12.1 and 10.12.3.
+\bibitem{GNV} A.~Goel, V.~Narovlansky and H.~Verlinde, \emph{Semiclassical geometry in double-scaled SYK}, preprint, 2023, \arxiv{2301.05732}.
+\bibitem{GKP01} D.~Gottesman, A.~Kitaev and J.~Preskill, \emph{Encoding a qubit in an oscillator}, Phys. Rev. A \textbf{64} (2001), 012310, \arxiv{quant-ph/0008040}.
+\bibitem{HPS} M.~P. Heller, J.~Papalini and T.~Schuhmann, \emph{Krylov spread complexity as holographic complexity beyond JT gravity}, Phys. Rev. Lett. \textbf{135} (2025), 151602, \arxiv{2412.17785}.
+\bibitem{KLS} R.~Koekoek and R.~F. Swarttouw, \emph{The Askey-scheme of hypergeometric orthogonal polynomials and its $q$-analogue}, report, Delft University of Technology, \arxiv{math/9602214}.
+\bibitem{Lin22} H.~W. Lin, \emph{The bulk Hilbert space of double scaled SYK}, J. High Energy Phys. (2022), no.~11, 060, \arxiv{2208.07032}.
+\bibitem{LS} H.~W. Lin and D.~Stanford, \emph{A symmetry algebra in double-scaled SYK}, SciPost Phys. \textbf{15} (2023), 234, \arxiv{2307.15725}.
+\bibitem{OdS} S.~Odake and R.~Sasaki, \emph{$q$-oscillator from the $q$-Hermite polynomial}, Phys. Lett. B \textbf{663} (2008), 141--145, \arxiv{0710.2209}.
+\bibitem{OkS} K.~Okuyama and K.~Suzuki, \emph{Correlators of double scaled SYK at one-loop}, J. High Energy Phys. (2023), no.~5, 117, \arxiv{2303.07552}.
+\bibitem{RSSS} E.~Rabinovici, A.~S\'anchez-Garrido, R.~Shir and J.~Sonner, \emph{A bulk manifestation of Krylov complexity}, preprint, 2023, \arxiv{2305.04355}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{Shm26} Y.~Shmalo, \emph{Two-sided bounds and the first quantum correction for the chord number in double-scaled SYK},
+preprint, 2026, \doi{10.5281/zenodo.25610502}.
+\bibitem{SC07} G.~A. Siviloglou and D.~N. Christodoulides, \emph{Accelerating finite energy Airy beams}, Opt. Lett. \textbf{32} (2007), 979--981, \doi{10.1364/OL.32.000979}.
+\bibitem{Sus14} L.~Susskind, \emph{Computational complexity and black hole horizons}, preprint, 2014, \arxiv{1402.5674}.
+\bibitem{Zhe91} A.~S. Zhedanov, \emph{``Hidden symmetry'' of Askey--Wilson polynomials}, Theoret. and Math. Phys. \textbf{89} (1991), 1146--1157, \doi{10.1007/BF01015906}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\[2pt]
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\[2pt]
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$q$, $h$, $\e$ & chord parameter, $h=1-q$, $\e=\sqrt h$ & \S\ref{sec:results} & \hyperref[def:heps]{p.~\pageref*{def:heps}}\\[2pt]
+$e_n$, $e_0$, $\Omega$, $D$ & chord basis, vacuum $e_0$, chord number operator & \S\ref{sec:results} & \hyperref[eq:chain]{Eq.~(\ref*{eq:chain})}\\[2pt]
+$A$, $H$, $U(t)$ & lowering shift, Hamiltonian, $e^{-\ii tH/h}$ & \S\ref{sec:results} & \hyperref[eq:chain]{Eq.~(\ref*{eq:chain})}\\[2pt]
+$B(t)$ & Heisenberg evolution $U^*BU$ of an operator $B$ & \S\ref{sec:results} & \hyperref[def:law]{p.~\pageref*{def:law}}\\[2pt]
+$p_n$, $\EE$, $\Var$ & law of the chord number and its mean and variance & \S\ref{sec:results} & \hyperref[def:law]{p.~\pageref*{def:law}}\\[2pt]
+$\lambda$, $J$, $T$ & $-\log q$, coupling and time in the normalisation of \cite{AB} & \S\ref{sec:results} & \hyperref[def:clock]{p.~\pageref*{def:clock}}\\[2pt]
+$t$, $f$, $b$ & time, $2\log\cosh t$, $\tanh t$ & \S\ref{sec:results} & \hyperref[eq:scales]{Eq.~(\ref*{eq:scales})}\\[2pt]
+$s$, $\delta$, $x_n$ & $\e t$, lattice spacing $\e/b$, centred and scaled chord number & \S\ref{sec:results} & \hyperref[eq:scales]{Eq.~(\ref*{eq:scales})}\\[2pt]
+$\rho_s$ & limit density & \S\ref{sec:results} & \hyperref[eq:cf]{Eq.~(\ref*{eq:cf})}\\[2pt]
+$F_j$, $J$, $M$ & profiles of the expansion, its order, weight exponent & \S\ref{sec:results} & \hyperref[eq:local]{Eq.~(\ref*{eq:local})}\\[2pt]
+$\sigma$ & upper bound for $s$ & \S\ref{sec:results} & \hyperref[eq:local]{Eq.~(\ref*{eq:local})}\\[2pt]
+$t_0$ & lower bound for $t$ in the formula for the mean & \S\ref{sec:results} & \hyperref[cor:moments]{Cor.~\ref*{cor:moments}}\\[2pt]
+$\tau$ & $JT$, the time variable of \cite{AB}; $t=\tau\sqrt{h/\lambda}$ & \S\ref{sec:results} & \hyperref[def:tau]{p.~\pageref*{def:tau}}\\[2pt]
+$\Ai$ & Airy function & \S\ref{sec:results} & \hyperref[eq:airy]{Eq.~(\ref*{eq:airy})}\\[2pt]
+$\mu$ & shift constant $\log2-\frac12$ & \S\ref{sec:results} & \hyperref[def:mu]{p.~\pageref*{def:mu}}\\[2pt]
+$a$, $z(s)$, $r$, $\kappa(s)$ & Airy zero, zero of $\rho_s$, lattice offset, curvature at the zero & \S\ref{sec:results} & \hyperref[def:zero]{p.~\pageref*{def:zero}}\\[2pt]
+$V$, $V(t)$ & $\ii(A-A^*)$, the velocity of $hD(t)$ & \S\ref{sec:results} & \hyperref[eq:Vdef]{Eq.~(\ref*{eq:Vdef})}\\[2pt]
+$\Lambda$, $c$ & operator $\sqrt{4-H^2}$ and constant $1/(1+q)$ & \S\ref{sec:results} & \hyperref[eq:Vdef]{Eq.~(\ref*{eq:Vdef})}\\[2pt]
+$\psi(t)$ & operator analogue of $\cosh t$ & \S\ref{sec:results} & \hyperref[eq:psi]{Eq.~(\ref*{eq:psi})}\\[2pt]
+$\Dom D$, $\dd$ & domain of $D$; differential & \S\ref{sec:results} & \hyperref[def:dom]{p.~\pageref*{def:dom}}\\[2pt]
+$\alpha$, $\beta$, $\varphi$ & hyperbolic cosine $\cosh(c\Lambda t)$, sine quotient $\Lambda^{-1}\sinh(c\Lambda t)$ and rescaled derivative $\psi'/c$ & \S\ref{sec:velocity} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}}\\[2pt]
+$W$, $Y$ (in \S\ref{sec:velocity} only) & solutions of the two linear equations that solve the Riccati equation & \S\ref{sec:velocity} & \hyperref[def:lin]{p.~\pageref*{def:lin}}\\[2pt]
+$V(\infty)$ & long-time limit of the velocity & \S\ref{sec:velocity} & \hyperref[def:Vinf]{p.~\pageref*{def:Vinf}}\\[2pt]
+$\cS$, $\|\cdot\|_\nu$ & common domain of the powers of $1+D$ and its norms & \S\ref{sec:expansion} & \hyperref[def:spaces]{p.~\pageref*{def:spaces}}\\[2pt]
+$a_0$, $X$, $P$ & oscillator lowering operator and quadratures & \S\ref{sec:expansion} & \hyperref[def:quad]{p.~\pageref*{def:quad}}\\[2pt]
+$W_j$, $W_j(\infty)$ & coefficients of $V(t)$ in powers of $\e$ and their limits & \S\ref{sec:expansion} & \hyperref[eq:approx]{Eq.~(\ref*{eq:approx})}\\[2pt]
+$C_k$, $C_K$, $m_j$ & constants and exponents of the expansion of the velocity & \S\ref{sec:expansion} & \hyperref[eq:approx]{Eq.~(\ref*{eq:approx})}\\[2pt]
+$Q_j$ & forcing term in the recursion & \S\ref{sec:expansion} & \hyperref[def:Qj]{p.~\pageref*{def:Qj}}\\[2pt]
+$K$, $W$, $\Delta$, $t_1$ & truncation order, partial sum $\sum_{j\le K}\e^jW_j$, error $V(t)-W$ and the time $(K+2)\log(1/\e)$ & \S\ref{sec:expansion} & \hyperref[def:Delta]{p.~\pageref*{def:Delta}}\\[2pt]
+$Y$, $I_j$, $B_j$ & centred observable, integrated transients, coefficients of $Y$ & \S\ref{sec:sites} & \hyperref[eq:operators]{Eq.~(\ref*{eq:operators})}\\[2pt]
+$g$, $e_n=(a_0^*)^ng/\sqrt{n!}$ & Gaussian ground state and Hermite basis on $L^2(\R)$ & \S\ref{sec:sites} & \hyperref[def:rep]{p.~\pageref*{def:rep}}\\[2pt]
+$G_u$, $\Theta_s$ & group generated by $B_0$, cubic phase multiplication & \S\ref{sec:sites} & \hyperref[eq:Gu]{Eq.~(\ref*{eq:Gu})}\\[2pt]
+$T_j(u)$ & terms of the perturbed evolution & \S\ref{sec:sites} & \hyperref[eq:transport]{Eq.~(\ref*{eq:transport})}\\[2pt]
+$\Phi_j^{wv}$, $F_j^{wv}$ & matrix elements of $T_j$ and their Fourier transforms & \S\ref{sec:sites} & \hyperref[eq:profiles]{Eq.~(\ref*{eq:profiles})}\\[2pt]
+$p_n^{wv}$ & mixed site products; $p_n=p_n^{\Omega\Omega}$ & \S\ref{sec:sites} & \hyperref[def:pwv]{p.~\pageref*{def:pwv}}\\[2pt]
+$\eta$ & exponent splitting the Fourier period & \S\ref{sec:sites} & \hyperref[def:eta]{p.~\pageref*{def:eta}}\\[2pt]
+$\chi^{wv}(u)$ & characteristic function $\ip{w}{e^{\ii uY}v}$ & \S\ref{sec:sites} & \hyperref[eq:low]{Eq.~(\ref*{eq:low})}\\[2pt]
+$R$, $Z$, $E$, $\zeta$ & operators $e^{\ii uY}$, $U^*AU$, $Z+\ii b$ and the phase $e^{\ii u\delta}$ & \S\ref{sec:sites} & \hyperref[eq:lower]{Eq.~(\ref*{eq:lower})}\\[2pt]
+$\M_l$ & moments of $1+D$ in the state $U(t)v$ & \S\ref{sec:sites} & \hyperref[def:moments]{p.~\pageref*{def:moments}}\\[2pt]
+$A_v$ & spectral amplitude of $v$ for $B_0$ & \S\ref{sec:zeros} & \hyperref[eq:amplitude]{Eq.~(\ref*{eq:amplitude})}\\[2pt]
+$A'_v$ & amplitude at the shifted arguments & \S\ref{sec:zeros} & \hyperref[eq:shiftmatrix]{Eq.~(\ref*{eq:shiftmatrix})}\\[2pt]
+$y$, $l$, $d$, $c_0$ & substitution variables in the Airy integral & \S\ref{sec:zeros} & \hyperref[def:subs]{p.~\pageref*{def:subs}}\\[2pt]
+$V_0$, $V_1$ & first two terms of the variance of $Y$ & \S\ref{sec:zeros} & \hyperref[def:V01]{p.~\pageref*{def:V01}}\\[2pt]
+$J_k$, $\mathcal T_k$, $z_0$, $K_c$, $m$ & Bessel functions, Chebyshev polynomials, $2t/h$, degree of the truncation, $h^{-1/2}$ in the runs & \S\ref{sec:numerics} & \hyperref[def:numerics]{p.~\pageref*{def:numerics}}\\[2pt]
+$C$ & positive constant, which may change from line to line & \S\ref{sec:results} & \hyperref[eq:local]{Eq.~(\ref*{eq:local})}\\[2pt]
+$A_J$ & exponent of polynomial growth at low frequencies & \S\ref{sec:sites} & \hyperref[eq:low]{Eq.~(\ref*{eq:low})}\\[2pt]
+$C_{v,w,k}$ & constant of the high-frequency bound & \S\ref{sec:sites} & \hyperref[eq:high]{Eq.~(\ref*{eq:high})}\\[2pt]
+$C_l$ & constants of the moment bounds & \S\ref{sec:sites} & \hyperref[def:moments]{p.~\pageref*{def:moments}}\\[2pt]
+$\overline{A_w}$ & a bar denotes the complex conjugate & \S\ref{sec:sites} & \hyperref[def:pwv]{p.~\pageref*{def:pwv}}\\[2pt]
+$E_1$, $E_2$ & largest errors of the two approximations in Table~\ref{tab:errors} & \S\ref{sec:numerics} & \hyperref[def:errors]{p.~\pageref*{def:errors}}\\[2pt]
+$N$, $N'$ & independent standard normal variables & \S\ref{sec:numerics} & \hyperref[def:normals]{p.~\pageref*{def:normals}}\\[2pt]
+$N$ (finite $N$) & number of fermions of the SYK model & \S\ref{sec:open} & \hyperref[def:finiteN]{p.~\pageref*{def:finiteN}}\\[2pt]
+\end{longtable}}
+\end{document}
