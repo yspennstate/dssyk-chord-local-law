@@ -52,7 +52,7 @@
 In the double-scaled Sachdev--Ye--Kitaev (SYK) model at infinite temperature the chord number of the evolved vacuum plays the role of a wormhole length,
 and to leading order its mean is $2\log\cosh t$. We determine the law of this number value by value. Let $q$ be the chord
 parameter, $h=1-q$ and $s=t\sqrt h$. The centred and scaled chord number converges site by site, with a full asymptotic expansion,
-to an explicit density given by an exponentially weighted square of the Airy function, uniformly for bounded $s$. The limit is
+to an explicit density given by an exponentially weighted square of the Airy function, uniformly for bounded $s$, as $h\to0$ with $t/\sqrt h\to\infty$. The limit is
 Gaussian at $s=0$ and has zeros for $s>0$. Next to a zero the probability is at most of order $h^{3/2}$, instead of $h^{1/2}$. We also
 write the velocity of the chord number in closed form, and we extend the first quantum correction to the mean and the variance,
 known for bounded $t$, to all times of order $h^{-1/2}$.
@@ -618,9 +618,9 @@ Matplotlib. The research methodology is documented at
 \url{https://yspennstate.github.io/math-brain/}.
 
 \section*{Acknowledgments}
-The author acknowledges the \href{https://github.com/yspennstate/math-brain-public}{Math Brain}~\cite{MathBrain,MathBrainPaper}
-and \href{https://github.com/yspennstate/brain-framework-public}{Brain Framework}~\cite{BrainFramework}
-research infrastructure used during this study.
+The work was done by several AI agents, Claude and Codex, connected to the
+\href{https://github.com/yspennstate/math-brain-public}{Math Brain}~\cite{MathBrain,MathBrainPaper} and working inside the
+\href{https://github.com/yspennstate/brain-framework-public}{Brain Framework}~\cite{BrainFramework}.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
@@ -665,7 +665,7 @@ responsibility for the mathematical claims, citations and any remaining errors.
 \bibitem{RSSS} E.~Rabinovici, A.~S\'anchez-Garrido, R.~Shir and J.~Sonner, \emph{A bulk manifestation of Krylov complexity}, preprint, 2023, \arxiv{2305.04355}.
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
 \bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
-\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
 \bibitem{Shm26} Y.~Shmalo, \emph{Two-sided bounds and the first quantum correction for the chord number in double-scaled SYK},
 preprint, 2026, \doi{10.5281/zenodo.25610502}.
 \bibitem{SC07} G.~A. Siviloglou and D.~N. Christodoulides, \emph{Accelerating finite energy Airy beams}, Opt. Lett. \textbf{32} (2007), 979--981, \doi{10.1364/OL.32.000979}.
@@ -694,7 +694,7 @@ $B(t)$ & Heisenberg evolution $U^*BU$ of an operator $B$ & \S\ref{sec:results} &
 $p_n$, $\EE$, $\Var$ & law of the chord number and its mean and variance & \S\ref{sec:results} & \hyperref[def:law]{p.~\pageref*{def:law}}\\[2pt]
 $\lambda$, $J$, $T$ & $-\log q$, coupling and time in the normalisation of \cite{AB} & \S\ref{sec:results} & \hyperref[def:clock]{p.~\pageref*{def:clock}}\\[2pt]
 $t$, $f$, $b$ & time, $2\log\cosh t$, $\tanh t$ & \S\ref{sec:results} & \hyperref[eq:scales]{Eq.~(\ref*{eq:scales})}\\[2pt]
-$s$, $\delta$, $x_n$ & $\e t$, lattice spacing $\e/b$, centred and scaled chord number & \S\ref{sec:results} & \hyperref[eq:scales]{Eq.~(\ref*{eq:scales})}\\[2pt]
+$s$, $\delta$, $x_n$ & $\e t$, lattice spacing $\e/b$, centred and scaled chord number; $s_1,s_2$ the ends of a compact range of $s$ & \S\ref{sec:results} & \hyperref[eq:scales]{Eq.~(\ref*{eq:scales})}\\[2pt]
 $\rho_s$ & limit density & \S\ref{sec:results} & \hyperref[eq:cf]{Eq.~(\ref*{eq:cf})}\\[2pt]
 $F_j$, $J$, $M$ & profiles of the expansion, its order, weight exponent & \S\ref{sec:results} & \hyperref[eq:local]{Eq.~(\ref*{eq:local})}\\[2pt]
 $\sigma$ & upper bound for $s$ & \S\ref{sec:results} & \hyperref[eq:local]{Eq.~(\ref*{eq:local})}\\[2pt]
@@ -713,14 +713,14 @@ $V(\infty)$ & long-time limit of the velocity & \S\ref{sec:velocity} & \hyperref
 $\cS$, $\|\cdot\|_\nu$ & common domain of the powers of $1+D$ and its norms & \S\ref{sec:expansion} & \hyperref[def:spaces]{p.~\pageref*{def:spaces}}\\[2pt]
 $a_0$, $X$, $P$ & oscillator lowering operator and quadratures & \S\ref{sec:expansion} & \hyperref[def:quad]{p.~\pageref*{def:quad}}\\[2pt]
 $W_j$, $W_j(\infty)$ & coefficients of $V(t)$ in powers of $\e$ and their limits & \S\ref{sec:expansion} & \hyperref[eq:approx]{Eq.~(\ref*{eq:approx})}\\[2pt]
-$C_k$, $C_K$, $m_j$ & constants and exponents of the expansion of the velocity & \S\ref{sec:expansion} & \hyperref[eq:approx]{Eq.~(\ref*{eq:approx})}\\[2pt]
+$C_k$, $C_K$, $m_j$ & constants and exponents of the expansion of the velocity; $O_j$, $O_K$ bounds with constants depending on $j$ or $K$ & \S\ref{sec:expansion} & \hyperref[eq:approx]{Eq.~(\ref*{eq:approx})}\\[2pt]
 $Q_j$ & forcing term in the recursion & \S\ref{sec:expansion} & \hyperref[def:Qj]{p.~\pageref*{def:Qj}}\\[2pt]
 $K$, $W$, $\Delta$, $t_1$ & truncation order, partial sum $\sum_{j\le K}\e^jW_j$, error $V(t)-W$ and the time $(K+2)\log(1/\e)$ & \S\ref{sec:expansion} & \hyperref[def:Delta]{p.~\pageref*{def:Delta}}\\[2pt]
 $Y$, $I_j$, $B_j$ & centred observable, integrated transients, coefficients of $Y$ & \S\ref{sec:sites} & \hyperref[eq:operators]{Eq.~(\ref*{eq:operators})}\\[2pt]
 $g$, $e_n=(a_0^*)^ng/\sqrt{n!}$ & Gaussian ground state and Hermite basis on $L^2(\R)$ & \S\ref{sec:sites} & \hyperref[def:rep]{p.~\pageref*{def:rep}}\\[2pt]
-$G_u$, $\Theta_s$ & group generated by $B_0$, cubic phase multiplication & \S\ref{sec:sites} & \hyperref[eq:Gu]{Eq.~(\ref*{eq:Gu})}\\[2pt]
+$G_u$, $\Theta_s$ & group generated by $B_0$, cubic phase multiplication; $G_{u-w}$ the same at a difference of real times $u,w$ & \S\ref{sec:sites} & \hyperref[eq:Gu]{Eq.~(\ref*{eq:Gu})}\\[2pt]
 $T_j(u)$ & terms of the perturbed evolution & \S\ref{sec:sites} & \hyperref[eq:transport]{Eq.~(\ref*{eq:transport})}\\[2pt]
-$\Phi_j^{wv}$, $F_j^{wv}$ & matrix elements of $T_j$ and their Fourier transforms & \S\ref{sec:sites} & \hyperref[eq:profiles]{Eq.~(\ref*{eq:profiles})}\\[2pt]
+$\Phi_j^{wv}$, $F_j^{wv}$ & matrix elements of $T_j$ and their Fourier transforms; $v$, $w$ test vectors & \S\ref{sec:sites} & \hyperref[eq:profiles]{Eq.~(\ref*{eq:profiles})}\\[2pt]
 $p_n^{wv}$ & mixed site products; $p_n=p_n^{\Omega\Omega}$ & \S\ref{sec:sites} & \hyperref[def:pwv]{p.~\pageref*{def:pwv}}\\[2pt]
 $\eta$ & exponent splitting the Fourier period & \S\ref{sec:sites} & \hyperref[def:eta]{p.~\pageref*{def:eta}}\\[2pt]
 $\chi^{wv}(u)$ & characteristic function $\ip{w}{e^{\ii uY}v}$ & \S\ref{sec:sites} & \hyperref[eq:low]{Eq.~(\ref*{eq:low})}\\[2pt]
